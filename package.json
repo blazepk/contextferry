@@ -1,0 +1,16 @@
+{
+  "name": "contextferry",
+  "version": "0.1.0",
+  "description": "Local-first shared context for your AI apps. Start in one, continue in another.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "contextferry": "src/cli.js" },
+  "files": ["src", "extension", "README.md", "LICENSE"],
+  "engines": { "node": ">=22.13" },
+  "scripts": { "test": "node --test --test-timeout=60000 \"test/*.test.js\"",
+    "test:extension": "node --test --test-timeout=60000 test/browser/extension.test.js" },
+  "keywords": ["mcp", "ai-memory", "local-first", "claude-code", "codex", "context"],
+  "dependencies": { "@modelcontextprotocol/server": "^2.6.0", "zod": "^4.6.7" },
+  "devDependencies": { "@modelcontextprotocol/client": "^2.6.0",
+    "playwright": "^1.50.0" }
+}

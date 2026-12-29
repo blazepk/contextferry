@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "contextferry",
+  "version": "0.1.0",
+  "description": "Carries context between ChatGPT, Claude and your local AI tools. Data stays on your computer.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "contextferry" },
+  "content_scripts": [
+    { "matches": ["https://chatgpt.com/*", "https://claude.ai/*"], "js": ["sites.js", "content.js"], "run_at": "document_idle" }
+  ]
+}

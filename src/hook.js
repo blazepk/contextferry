@@ -6,6 +6,7 @@ import { open, add, forget, home, readConfig, isIgnored } from './store.js'
 import { recall, markServed, format, wrap } from './recall.js'
 import { enabled, embedPending } from './embed.js'
 import { isScripted } from './import.js'
+import { clean } from './text.js'
 
 export async function handle(app, input) {
   const { hook_event_name: event, session_id: session, cwd = '' } = input
@@ -16,7 +17,9 @@ export async function handle(app, input) {
   const db = open()
   try {
     if (event === 'UserPromptSubmit') {
-      const prompt = input.prompt ?? ''
+      // Notifications and app-written turns arrive through this hook too; they are not the user asking.
+      const prompt = clean(input.prompt ?? '')
+      if (!prompt) return undefined
       const { words, results } = await recall(db, prompt, config, { session })
       add(db, { app, session, role: 'user', text: prompt, project: cwd })
       if (!results.length) return undefined
@@ -30,7 +33,8 @@ export async function handle(app, input) {
         return undefined
       }
       add(db, { app, session, role: 'assistant', text: input.last_assistant_message ?? '', project: cwd })
-      if (enabled(db, config)) await embedPending(db, config, { limit: 8, timeout: 3000 })
+      // A cold Ollama can take longer than a hook may; the next successful run embeds the backlog.
+      if (enabled(db, config)) await embedPending(db, config, { limit: 8, timeout: 3000 }).catch(() => {})
     }
     return undefined
   } finally {

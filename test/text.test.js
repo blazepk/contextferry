@@ -2,6 +2,14 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { clean, redact, terms, refersBack, excerpt } from '../src/text.js'
 
+test('machine-written turns are not stored as conversation', () => {
+  for (const raw of [
+    '[external_agent_tool_result] Async agent launched successfully. agentId: abc',
+    '<agent-message from="afdc6c28a0ff281a6"> [Subagent hand-back] done </agent-message>',
+    '[SYSTEM NOTIFICATION - NOT USER INPUT] This is an automated background-task event.',
+  ]) assert.equal(clean(raw), '', raw.slice(0, 30))
+})
+
 test('secrets are removed before storage', () => {
   const samples = {
     openai: 'sk-proj-' + 'a1B2'.repeat(8),

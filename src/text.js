@@ -3,7 +3,7 @@
 const INJECTED_TAGS = 'contextferry|browser_instruction|system-reminder|private|ide_selection|ide_opened_file|environment_context|user_instructions'
 const INJECTED = new RegExp(`<(${INJECTED_TAGS})\\b[^>]*>[\\s\\S]*?</\\1>`, 'gi')
 // Messages an app writes in the user's name, such as slash-command records.
-const SYNTHETIC = /^<(task-notification|command-name|command-message|command-args|local-command|bash-input|bash-stdout|turn_aborted|teammate-message|subagent_notification)|^This session is being continued from a previous conversation that ran out of context/i
+const SYNTHETIC = /^<(task-notification|command-name|command-message|command-args|local-command|bash-input|bash-stdout|turn_aborted|teammate-message|subagent_notification|agent-message)|^\[(external_agent_tool_result\]|SYSTEM NOTIFICATION\b)|^This session is being continued from a previous conversation that ran out of context/i
 const IDE_REQUEST = /^# Context from my IDE setup:[\s\S]*?^## My request for Codex:\s*/m
 
 const SECRETS = [
